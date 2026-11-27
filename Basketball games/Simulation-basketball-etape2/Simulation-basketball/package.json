@@ -1,0 +1,14 @@
+{
+  "name": "simulation-basketball",
+  "version": "0.2.0",
+  "description": "Simulateur réaliste de matchs de basketball NBA (étape 2 : données des joueurs)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/app/start.js",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

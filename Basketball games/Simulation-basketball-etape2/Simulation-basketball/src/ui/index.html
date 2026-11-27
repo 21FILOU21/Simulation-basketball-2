@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation-basketball</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>Simulation-basketball</h1>
+      <p class="tagline">Simulateur de matchs NBA — <strong>version 0.2 : données des joueurs</strong></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="notice" aria-label="État du projet">
+      <strong>Aucune simulation n'est disponible pour l'instant.</strong>
+      Cette version gère les données (joueurs, validation, fichier local, import/export).
+      Le moteur de match n'existe pas encore.
+    </section>
+
+    <section class="card" id="data-status" aria-live="polite">
+      <h2>Fichier de données</h2>
+      <p id="status-text">Chargement…</p>
+      <dl class="kv" id="status-details" hidden></dl>
+      <div id="issues" hidden>
+        <h3>Problèmes détectés</h3>
+        <ul id="issues-list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Joueurs</h2>
+      <div id="players"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="form-title">Nouveau joueur</h2>
+      <form id="player-form" novalidate></form>
+      <div id="form-feedback" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Importer / exporter</h2>
+      <p class="hint">Export : toutes les données valides du fichier. Import : un fichier JSON contenant une liste de joueurs, ou un fichier exporté par l'application.</p>
+      <div class="row">
+        <a class="btn" href="/api/export" download="simulation-basketball-export.json" id="export-link">Exporter (JSON)</a>
+      </div>
+      <div class="row">
+        <label>Fichier à importer <input type="file" id="import-file" accept=".json,application/json"></label>
+        <label>Si l'identifiant existe déjà
+          <select id="import-conflict">
+            <option value="reject">Ne pas importer (signaler)</option>
+            <option value="skip">Ignorer silencieusement</option>
+            <option value="replace">Remplacer le joueur existant</option>
+          </select>
+        </label>
+        <button type="button" class="btn" id="import-button">Importer</button>
+      </div>
+      <div id="import-feedback" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Équipes</h2>
+      <div id="teams"></div>
+    </section>
+
+    <section class="card">
+      <h2>Fonctionnalités prévues</h2>
+      <ul class="roadmap" id="roadmap"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Simulation Basketball</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Accueil Simulation Basketball">
+      <span class="brand-mark">SB</span>
+      <span>SIMULATION <strong>BASKETBALL</strong></span>
+    </a>
+    <span class="status"><span class="status-dot"></span> Fondations du projet</span>
+  </header>
+  <main class="layout">
+    <section class="hero">
+      <p class="eyebrow">NBA SIM LAB · VERSION 0.1</p>
+      <h1>Le match se construit<br><span>possession par possession.</span></h1>
+      <p class="intro">Une base conçue pour évoluer vers une simulation tactique détaillée, testable et reproductible.</p>
+      <div class="notice"><strong>État actuel :</strong> la simulation de match n'est pas encore implémentée. Aucun score ou résultat NBA fictif n'est affiché.</div>
+    </section>
+    <section class="panel data-panel" aria-labelledby="data-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">DONNÉES LOCALES</p><h2 id="data-title">Base de joueurs</h2></div>
+        <span class="count" id="player-count">— joueur</span>
+      </div>
+      <p id="data-status" class="muted" role="status">Chargement du fichier de données…</p>
+      <div class="empty-state" id="empty-state">
+        <span class="basketball" aria-hidden="true">🏀</span>
+        <h3>Votre effectif commence ici</h3>
+        <p>Le fichier <code>data/players.json</code> sera créé automatiquement s'il n'existe pas.</p>
+      </div>
+      <form id="player-form" class="player-form">
+        <h3>Ajouter un joueur de test</h3>
+        <div class="form-grid">
+          <label>Nom du joueur<input name="name" required maxlength="80" placeholder="Ex. Alex Martin"></label>
+          <label>Identifiant unique<input name="id" required maxlength="80" placeholder="Ex. alex-martin"></label>
+          <label>Poste principal<select name="position"><option value="PG">Meneur (PG)</option><option value="SG">Arrière (SG)</option><option value="SF">Ailier (SF)</option><option value="PF">Ailier fort (PF)</option><option value="C">Pivot (C)</option></select></label>
+          <label>Numéro de maillot<input name="jerseyNumber" type="number" min="0" max="99" placeholder="Optionnel"></label>
+        </div>
+        <button type="submit">Ajouter à la base locale</button>
+      </form>
+      <ul id="player-list" class="player-list" aria-label="Joueurs chargés"></ul>
+    </section>
+    <section class="roadmap">
+      <p class="eyebrow">FEUILLE DE ROUTE</p>
+      <h2>Construire les bonnes fondations.</h2>
+      <div class="roadmap-grid">
+        <article class="roadmap-item current"><span>01</span><div><h3>Fondations techniques</h3><p>Application locale, modèles initiaux, données et tests.</p></div><b>En cours</b></article>
+        <article class="roadmap-item"><span>02</span><div><h3>Données des joueurs</h3><p>Attributs complets, validation et import/export.</p></div><b>Planifié</b></article>
+        <article class="roadmap-item"><span>03</span><div><h3>Gestion des équipes</h3><p>Titulaires, banc et compositions valides.</p></div><b>Planifié</b></article>
+        <article class="roadmap-item"><span>04</span><div><h3>Moteur de match</h3><p>Possessions, actions et règles testées.</p></div><b>Planifié</b></article>
+      </div>
+    </section>
+  </main>
+  <footer>Simulation-basketball · Prototype local · Données de test clairement identifiées</footer>
+</body>
+</html>

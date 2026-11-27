@@ -1,0 +1,15 @@
+{
+  "name": "simulation-basketball",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fondations d'un simulateur de basketball possession par possession.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
